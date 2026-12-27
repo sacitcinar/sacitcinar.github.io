@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Microsoft IIS: NemesIIS RCE Exploited in the Wild</title>
+    <meta name="description" content="Microsoft patched NemesIIS (CVE-2026-142748), a critical ASP.NET vulnerability, on 8 December. Huntress confirmed active exploitation the next day, putting internet-facing IIS servers at immediate risk.">
+    <meta content="#0c0d10" name="theme-color">
+    <link href="/style.css" rel="stylesheet">
+    <link href="/about.css" rel="stylesheet">
+    <link href="/projects.css" rel="stylesheet">
+    <link href="/research.css" rel="stylesheet">
+    <link href="/theme.css" rel="stylesheet">
+    <link href="https://sacitcinar.github.io/research/nemesiis-iis-aspnet-rce/" rel="canonical">
+    <link rel="icon" href="/assets/brand/sacit-cinar-castle.svg?v=castle-original7" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png?v=castle-original7" sizes="32x32" type="image/png">
+    <link rel="shortcut icon" href="/favicon.ico?v=castle-original7">
+    <link rel="stylesheet" href="/codex.css">
+    <link rel="stylesheet" href="/typography.css">
+    <link rel="stylesheet" href="/palette.css">
+    <link rel="stylesheet" href="/i18n.css">
+    <script src="/i18n.js" defer></script>
+  </head>
+  <body class="research-body" data-section-page="research">
+    <header class="site-header">
+      <div class="header-inner">
+        <a aria-label="Sacit Çınar — About" class="brand" data-section="home" href="/index.html"><span class="brand-mark" aria-hidden="true">
+            <img src="/assets/brand/sacit-cinar-castle.svg?v=castle-original7" width="34" height="36" alt="" aria-hidden="true">
+          </span><span class="brand-copy">
+            <span class="brand-name">sacit çınar</span>
+            <span class="brand-prompt">dominic@kali:~$<span aria-hidden="true" class="terminal-cursor"></span>
+            </span>
+          </span></a>
+        <nav aria-label="Main navigation">
+          <a data-section="home" href="/index.html">About</a>
+          <a aria-current="page" class="active" data-section="research" href="/research.html">Research</a>
+          <a data-section="projects" href="/projects.html">Projects</a>
+          <a data-section="writeups" href="/write-ups.html">Write-ups</a>
+          <a href="/codex/" data-section="codex">Codex</a>
+          <a class="nav-contact" data-section="contact" href="/index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main class="projects-main research-detail">
+      <a class="project-return" data-section="research" href="/research.html">← Research</a>
+      <article>
+        <header class="research-hero">
+          <div class="project-meta">
+            <span class="project-badge">MICROSOFT IIS / ASP.NET</span>
+            <span class="project-badge">VULNERABILITY ANALYSIS</span>
+          </div>
+          <h1>Microsoft IIS: NemesIIS RCE Exploited in the Wild</h1>
+          <div class="research-cves" aria-label="Vulnerability identifier and severity">
+            <div class="cve-badge-pair">
+              <span>CVE-2026-142748</span>
+              <span class="severity-label severity-critical" title="CVSS score from the original report">CRITICAL · CVSS 9.8</span>
+            </div>
+          </div>
+          <p class="research-deck">Microsoft patched NemesIIS (CVE-2026-142748), a critical ASP.NET vulnerability, on 8 December. Huntress confirmed active exploitation the next day, putting internet-facing IIS servers at immediate risk.</p>
+          <p class="research-byline">Mehmet Sacit Çınar · Published through <a href="https://www.linkedin.com/company/memori-intel/" target="_blank" rel="noopener noreferrer">Memori Intel ↗</a></p>
+          <p class="research-edition">Published: 9 December 2026</p>
+          <div class="research-actions">
+            <a href="/assets/research/nemesiis-iis-aspnet-rce.pdf" target="_blank" rel="noopener noreferrer">Published Report ↗</a>
+          </div>
+        </header>
+        <div class="research-layout">
+          <aside class="article-toc">
+            <p>IN THIS REPORT</p>
+            <nav aria-label="Article contents">
+              <a href="#overview">NemesIIS actively exploited on IIS servers running ASP.NET</a>
+              <a href="#exposure">Exposure on default IIS</a>
+              <a href="#versions">Which updates apply?</a>
+              <a href="#research-status">What Huntress observed in the wild</a>
+              <a href="#remediation">Defensive priorities</a>
+              <a href="#publication">Published Report</a>
+              <a href="#sources">Sources</a>
+            </nav>
+          </aside>
+          <div class="research-copy">
+            <section class="project-story" id="overview">
+              <h2>NemesIIS actively exploited on IIS servers running ASP.NET</h2>
+              <p>Microsoft released fixes on 8 December 2026 for NemesIIS (CVE-2026-142748), a critical code injection vulnerability in classic ASP.NET on .NET Framework, rated CVSS 9.8. An unauthenticated attacker can execute code with the IIS application pool's privileges on an affected deployment. On 9 December, Huntress confirmed successful command execution in targeted incidents.</p>
+            </section>
+            <section class="project-story" id="exposure">
+              <h2>Exposure on default IIS</h2>
+              <p>The vulnerability affects the ASP.NET runtime compilation pipeline. Searchlight Cyber demonstrated exploitation on a default IIS installation with ASP.NET enabled, without a custom ASP.NET website. ASP.NET Core is outside the affected scope.</p>
+            </section>
+            <section class="project-story" id="versions">
+              <h2>Which updates apply?</h2>
+              <p>Affected branches include .NET Framework 3.5 and 4.6.2 through 4.8.1. Select updates by Windows release and installed .NET Framework components.</p>
+              <div class="report-table-wrap">
+                <table class="report-table">
+                  <thead>
+                    <tr><th scope="col">Windows Server</th><th scope="col">.NET Framework coverage</th><th scope="col">Update</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>2016</td><td>3.5 and 4.6.2 through 4.7.2</td><td>KB5134786</td></tr>
+                    <tr><td>2016</td><td>4.8</td><td>KB5137295</td></tr>
+                    <tr><td>2019</td><td>3.5 and 4.7.2</td><td>KB5137290</td></tr>
+                    <tr><td>2019</td><td>3.5 and 4.8</td><td>KB5137289</td></tr>
+                    <tr><td>2022</td><td>3.5 and 4.8</td><td>KB5137287</td></tr>
+                    <tr><td>2022</td><td>3.5 and 4.8.1</td><td>KB5137284</td></tr>
+                    <tr><td>2025</td><td>3.5 and 4.8.1</td><td>KB5137282</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>These are package examples from the original report. Confirm the full applicable update set in Microsoft's Security Update Guide. A Server 2016 host with 4.8 and the 3.5 feature enabled needs both listed updates.</p>
+              <p>In OpenAI's tests, exploitation required no credentials on the tested Exchange Server deployment, while the tested SharePoint Server deployment required permission to add or edit site content.</p>
+              <p>Researchers also identified vulnerable Windows Server 2012 and 2012 R2 deployments. CERT-EU found no fix listed for those releases in Microsoft's advisory. Restrict access and migrate to a supported release.</p>
+            </section>
+            <section class="project-story" id="research-status">
+              <h2>What Huntress observed in the wild</h2>
+              <p>VulnCheck published a proof of concept on 8 December. On 9 December, Huntress confirmed command execution, initially observing system discovery in the cases it described.</p>
+              <p>At 16:37 UTC on 9 December, Huntress reported exploitation activity affecting more than 532 servers across approximately 465 organizations in its telemetry. These figures represent the original report's snapshot, not a current or global count. Its wider incident investigations also identified web shells, credential harvesting and cryptomining.</p>
+            </section>
+            <section class="project-story" id="remediation">
+              <h2>Defensive priorities</h2>
+              <ul>
+                <li>Prioritize internet-facing IIS deployments and install the applicable December updates.</li>
+                <li>Restart affected servers and verify installed KBs.</li>
+                <li>For vendor-managed applications, follow the vendor's update instructions. Where patching must wait, Microsoft's Azure WAF guidance offers temporary protection against known attack patterns.</li>
+                <li>Review exposed servers for compromise. Correlate unusual IIS requests with endpoint process activity, including unexpected child processes of IIS workers.</li>
+                <li>Preserve evidence and investigate suspicious activity before closing the incident; a patch does not establish that a previously exposed host is clean.</li>
+              </ul>
+            </section>
+            <section class="project-story" id="publication">
+              <h2>Published Report</h2>
+              <div class="publication-panel">
+                <a href="/assets/research/nemesiis-iis-aspnet-rce.pdf" target="_blank" rel="noopener noreferrer"><img src="/assets/research/nemesiis-iis-aspnet-rce-cover.webp" width="1600" height="900" loading="lazy" alt="Cover of the Microsoft IIS: NemesIIS RCE Exploited in the Wild report"></a>
+                <div>
+                  <p>Prepared by Mehmet Sacit Çınar for Memori Intel, based on the vendor disclosures and sources listed below. Original technical findings are attributed to their respective authors.</p>
+                  <a href="/assets/research/nemesiis-iis-aspnet-rce.pdf" target="_blank" rel="noopener noreferrer">Published Report ↗</a>
+                </div>
+              </div>
+            </section>
+            <section class="project-story" id="sources">
+              <h2>Sources</h2>
+              <ol class="research-sources">
+                <li>
+                  <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" target="_blank" rel="noopener noreferrer">Microsoft MSRC — CVE-2026-142748</a>
+                </li>
+                <li>
+                  <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" target="_blank" rel="noopener noreferrer">Huntress — Exploitation of NemesIIS targets IIS servers running ASP.NET</a>
+                </li>
+                <li>
+                  <a href="https://www.slcyber.io/research/nemesiis" target="_blank" rel="noopener noreferrer">Searchlight Cyber — NemesIIS research</a>
+                </li>
+                <li>
+                  <a href="https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359" target="_blank" rel="noopener noreferrer">Microsoft Azure Network Security — Upgrade guidance and WAF mitigations</a>
+                </li>
+                <li>
+                  <a href="https://cert.europa.eu/publications/security-advisories/2026-024" target="_blank" rel="noopener noreferrer">CERT-EU — Security advisory 2026-024</a>
+                </li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© 2026 Mehmet Sacit Çınar</p>
+        <nav aria-label="Footer navigation" class="footer-nav">
+          <a data-section="home" href="/index.html">About</a>
+          <a aria-current="page" class="active" data-section="research" href="/research.html">Research</a>
+          <a data-section="projects" href="/projects.html">Projects</a>
+          <a data-section="writeups" href="/write-ups.html">Write-ups</a>
+          <a href="/codex/" data-section="codex">Codex</a>
+          <a class="nav-contact" data-section="contact" href="/index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </footer>
+    <script defer src="/navigation.js"></script>
+  </body>
+</html>

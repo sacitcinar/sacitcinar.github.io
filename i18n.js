@@ -1,6 +1,12 @@
 (() => {
   'use strict';
   const translations = {
+  "Microsoft IIS: NemesIIS RCE Exploited in the Wild": "Microsoft IIS: NemesIIS RCE Açığı Aktif Olarak İstismar Ediliyor",
+  "Research: Microsoft IIS: NemesIIS RCE Exploited in the Wild": "Araştırma: Microsoft IIS: NemesIIS RCE Açığı Aktif Olarak İstismar Ediliyor",
+  "Published: 9 December 2026": "Yayımlanma: 9 Aralık 2026",
+  "Published · 09 Dec 2026": "Yayımlanma · 09 Ara 2026",
+  "CRITICAL · CVSS 9.8": "KRİTİK · CVSS 9.8",
+  "CVSS score from the original report": "Orijinal rapordaki CVSS puanı",
   "Research page 3": "Araştırmalar: sayfa 3",
 "Prepared by Mehmet Sacit Çınar for Memori Intel, based on the vendor disclosures and sources listed below. Original technical findings are attributed to their respective authors.": "Bu rapor, aşağıda listelenen üretici duyuruları ve kaynaklar temel alınarak Mehmet Sacit Çınar tarafından Memori Intel için hazırlanmıştır. Özgün teknik bulgular ilgili yazarlara atfedilmiştir.",
 
