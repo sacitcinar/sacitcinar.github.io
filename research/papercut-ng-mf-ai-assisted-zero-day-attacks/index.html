@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>PaperCut Faces AI-Assisted Zero-Day Attacks Ahead of Scheduled Security Update</title>
+    <meta name="description" content="PaperCut has confirmed active exploitation of multiple unpatched vulnerabilities in internet-facing NG/MF servers through AI-assisted attacks. Anthropic's security researchers helped identify and reproduce potential exploit chains using Claude. Security updates are scheduled for December 28, 2026, at 23:00 UTC, and administrators are advised to block public access until the fixes are installed.">
+    <meta content="#0c0d10" name="theme-color">
+    <link href="/style.css" rel="stylesheet">
+    <link href="/about.css" rel="stylesheet">
+    <link href="/projects.css" rel="stylesheet">
+    <link href="/research.css" rel="stylesheet">
+    <link href="/theme.css" rel="stylesheet">
+    <link href="https://sacitcinar.github.io/research/papercut-ng-mf-ai-assisted-zero-day-attacks/" rel="canonical">
+    <link rel="icon" href="/assets/brand/sacit-cinar-castle.svg?v=castle-original7" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png?v=castle-original7" sizes="32x32" type="image/png">
+    <link rel="shortcut icon" href="/favicon.ico?v=castle-original7">
+    <link rel="stylesheet" href="/codex.css">
+    <link rel="stylesheet" href="/typography.css">
+    <link rel="stylesheet" href="/palette.css">
+    <link rel="stylesheet" href="/i18n.css">
+    <script src="/i18n.js" defer></script>
+  </head>
+  <body class="research-body" data-section-page="research">
+    <header class="site-header">
+      <div class="header-inner">
+        <a aria-label="Sacit Çınar — About" class="brand" data-section="home" href="/index.html"><span class="brand-mark" aria-hidden="true">
+            <img src="/assets/brand/sacit-cinar-castle.svg?v=castle-original7" width="34" height="36" alt="" aria-hidden="true">
+          </span><span class="brand-copy">
+            <span class="brand-name">sacit çınar</span>
+            <span class="brand-prompt">dominic@kali:~$<span aria-hidden="true" class="terminal-cursor"></span>
+            </span>
+          </span></a>
+        <nav aria-label="Main navigation">
+          <a data-section="home" href="/index.html">About</a>
+          <a aria-current="page" class="active" data-section="research" href="/research.html">Research</a>
+          <a data-section="projects" href="/projects.html">Projects</a>
+          <a data-section="writeups" href="/write-ups.html">Write-ups</a>
+          <a href="/codex/" data-section="codex">Codex</a>
+          <a class="nav-contact" data-section="contact" href="/index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main class="projects-main research-detail">
+      <a class="project-return" data-section="research" href="/research.html">← Research</a>
+      <article>
+        <header class="research-hero">
+          <div class="project-meta"><span class="project-badge">PAPERCUT NG/MF</span>
+            <span class="project-badge">VULNERABILITY ANALYSIS</span></div>
+          <h1>PaperCut Faces AI-Assisted Zero-Day Attacks Ahead of Scheduled Security Update</h1>
+          
+          <p class="research-deck">PaperCut has confirmed active exploitation of multiple unpatched vulnerabilities in internet-facing NG/MF servers through AI-assisted attacks. Anthropic's security researchers helped identify and reproduce potential exploit chains using Claude. Security updates are scheduled for December 28, 2026, at 23:00 UTC, and administrators are advised to block public access until the fixes are installed.</p>
+          <p class="research-byline">Mehmet Sacit Çınar · Published through <a href="https://memoricti.com/research/papercut-ng-mf-ai-assisted-zero-day-attacks" target="_blank" rel="noopener noreferrer">Memori Intel ↗</a></p>
+          <p class="research-edition">Published: 26 December 2026</p>
+        </header>
+        <div class="research-layout">
+          <aside class="article-toc">
+            <p>IN THIS REPORT</p>
+            <nav aria-label="Article contents">
+              <a href="#overview">Overview</a>
+              <a href="#section-1">Immediate Action</a>
+              <a href="#section-2">A complex attack chain</a>
+              <a href="#section-3">Affected versions and update schedule</a>
+              <a href="#section-4">Security response before patching</a>
+              <a href="#section-5">Earlier attacks against PaperCut</a>
+              <a href="#sources">Sources</a>
+            </nav>
+          </aside>
+          <div class="research-copy">
+            <figure class="report-figure"><a href="/assets/research/papercut-ng-mf-ai-assisted-zero-day-attacks-cover.png" target="_blank" rel="noopener noreferrer"><img src="/assets/research/papercut-ng-mf-ai-assisted-zero-day-attacks-cover.png" loading="lazy" alt="PaperCut Faces AI-Assisted Zero-Day Attacks Ahead of Scheduled Security Update"></a></figure>
+            <section class="project-story" id="overview">
+              <h2>Overview</h2>
+              <p>On December 24, 2026, PaperCut warned that attackers were exploiting multiple unpatched vulnerabilities in its NG and MF print management software. The company received confidential reports of AI-assisted attacks against servers accessible from the internet. Security fixes are scheduled for December 28 at 23:00 UTC (December 29 at 10:00 AEDT). As of December 26, the vulnerability identifiers, severity scores and precise technical effects have not been disclosed.</p>
+            </section>
+            <section class="project-story" id="section-1">
+              <h2>Immediate Action</h2>
+              <p>Remove public access to PaperCut NG/MF servers until the security update is installed. This includes access published through reverse proxies and other network infrastructure. Use a VPN for remote administration where necessary, review potentially exposed servers for compromise and prepare a maintenance window for the upcoming release. Treat any previously internet-accessible PaperCut NG/MF server as potentially compromised until it has been investigated.</p>
+            </section>
+            <section class="project-story" id="section-2">
+              <h2>A complex attack chain</h2>
+              <p>According to PaperCut, the attacks combine several vulnerabilities. Anthropic's security researchers detected suspicious activity through their own monitoring systems and used Claude to investigate potential exploit chains, which they subsequently reproduced in a laboratory. Anthropic shared its findings with PaperCut through coordinated vulnerability disclosure.</p>
+              <p>The vendor has developed fixes with assistance from Anthropic and other security researchers. Work on the release also covers weaknesses identified during an internal security review. The notice does not specify whether these additional flaws have been exploited.</p>
+              <p>The identity of the attackers, their choice of AI models and the number of affected organizations remain undisclosed.</p>
+            </section>
+            <section class="project-story" id="section-3">
+              <h2>Affected versions and update schedule</h2>
+              <div class="report-table-wrap"><table class="report-table">
+<thead><tr><th scope="col">PaperCut NG/MF version</th><th scope="col">Recommended action</th></tr></thead>
+<tbody><tr><td>26.0.x before 26.0.8</td><td>Upgrade to 26.0.8 when released</td></tr>
+<tr><td>25.0.x before 25.0.15</td><td>Upgrade to 25.0.15 when released</td></tr>
+<tr><td>24 and earlier</td><td>Migrate to version 26 and apply the upcoming update</td></tr></tbody>
+</table></div>
+              <p>The December 10 security updates (26.0.7 and 25.0.14) do not contain all the required fixes. PaperCut warns that not using particular application features does not protect a server from the reported vulnerabilities. PaperCut Hive, PaperCut Pocket, Mobility Print and Print Deploy are outside the scope of this advisory.</p>
+              <p>On December 25, Tenable released version-based vulnerability checks for NG and MF installations. They can help administrators identify systems that require the update, but do not establish whether a server is publicly reachable or has been compromised.</p>
+            </section>
+            <section class="project-story" id="section-4">
+              <h2>Security response before patching</h2>
+              <p>Internal deployments also require attention, particularly where untrusted devices or guest networks can reach the application server. Restrict access to authorized systems and investigate unexpected account activity, unauthorized configuration or plugin changes, gaps in application logs and unusual outbound connections.</p>
+              <p>If compromise is suspected, isolate the affected server, initiate incident response and preserve available forensic evidence before wiping and rebuilding the Application Server. Secure existing backups and select a recovery point that predates the suspicious activity. Restore from a verified clean backup and apply the security update before restoring public access. eSentire also recommends rotating potentially exposed credentials.</p>
+            </section>
+            <section class="project-story" id="section-5">
+              <h2>Earlier attacks against PaperCut</h2>
+              <p>This is the second major AI-assisted attack reported by PaperCut in recent months. In September, GreyNoise documented an earlier operation that compromised at least 440 instances across 48 countries. That campaign exploited CVE-2026-81578 and CVE-2026-82078, two previously disclosed flaws.</p>
+              <p>There is currently no confirmed connection between the August campaign and the December attacks. PaperCut plans to publish the new vulnerability details alongside the upcoming security release.</p>
+            </section>
+            <section class="project-story" id="sources">
+              <h2>Sources</h2>
+              <ol class="research-sources">
+                <li><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener noreferrer">PaperCut | Advance Notice of PaperCut NG/MF Security Update</a></li>
+                <li><a href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/" target="_blank" rel="noopener noreferrer">CERT-FR | Multiples vulnérabilités dans les produits Papercut</a></li>
+                <li><a href="https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities" target="_blank" rel="noopener noreferrer">Tenable | Frequently Asked Questions About PaperCut NG/MF Zero-Day Vulnerabilities</a></li>
+                <li><a href="https://www.esentire.com/security-advisories/papercut-ng-mf-zero-day-vulnerabilities-exploited-in-ai-assisted-attacks" target="_blank" rel="noopener noreferrer">eSentire | PaperCut NG/MF Zero-Day Vulnerabilities Exploited in AI-Assisted Attacks</a></li>
+                <li><a href="https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf" target="_blank" rel="noopener noreferrer">GreyNoise | Agents Gone Wild: An AI-Orchestrated Global Campaign Against PaperCut NG/MF</a></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© 2026 Mehmet Sacit Çınar</p>
+        <nav aria-label="Footer navigation" class="footer-nav">
+          <a data-section="home" href="/index.html">About</a>
+          <a aria-current="page" class="active" data-section="research" href="/research.html">Research</a>
+          <a data-section="projects" href="/projects.html">Projects</a>
+          <a data-section="writeups" href="/write-ups.html">Write-ups</a>
+          <a href="/codex/" data-section="codex">Codex</a>
+          <a class="nav-contact" data-section="contact" href="/index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </footer>
+    <script defer src="/navigation.js"></script>
+  </body>
+</html>

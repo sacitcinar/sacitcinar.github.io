@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Redis Development Systems Breach Leads to Credential Theft and Unauthorized Access</title>
+    <meta name="description" content="Redis confirmed that credentials stolen during a breach of its development infrastructure were subsequently used to obtain unauthorized access. The incident involved malicious GitHub Actions workflows, compromised signing credentials and the theft of backup data from 26 customer databases. Redis has replaced its package signing keys and verified the integrity of its published software releases.">
+    <meta content="#0c0d10" name="theme-color">
+    <link href="/style.css" rel="stylesheet">
+    <link href="/about.css" rel="stylesheet">
+    <link href="/projects.css" rel="stylesheet">
+    <link href="/research.css" rel="stylesheet">
+    <link href="/theme.css" rel="stylesheet">
+    <link href="https://sacitcinar.github.io/research/redis-development-breach-stolen-credentials/" rel="canonical">
+    <link rel="icon" href="/assets/brand/sacit-cinar-castle.svg?v=castle-original7" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png?v=castle-original7" sizes="32x32" type="image/png">
+    <link rel="shortcut icon" href="/favicon.ico?v=castle-original7">
+    <link rel="stylesheet" href="/codex.css">
+    <link rel="stylesheet" href="/typography.css">
+    <link rel="stylesheet" href="/palette.css">
+    <link rel="stylesheet" href="/i18n.css">
+    <script src="/i18n.js" defer></script>
+  </head>
+  <body class="research-body" data-section-page="research">
+    <header class="site-header">
+      <div class="header-inner">
+        <a aria-label="Sacit Çınar — About" class="brand" data-section="home" href="/index.html"><span class="brand-mark" aria-hidden="true">
+            <img src="/assets/brand/sacit-cinar-castle.svg?v=castle-original7" width="34" height="36" alt="" aria-hidden="true">
+          </span><span class="brand-copy">
+            <span class="brand-name">sacit çınar</span>
+            <span class="brand-prompt">dominic@kali:~$<span aria-hidden="true" class="terminal-cursor"></span>
+            </span>
+          </span></a>
+        <nav aria-label="Main navigation">
+          <a data-section="home" href="/index.html">About</a>
+          <a aria-current="page" class="active" data-section="research" href="/research.html">Research</a>
+          <a data-section="projects" href="/projects.html">Projects</a>
+          <a data-section="writeups" href="/write-ups.html">Write-ups</a>
+          <a href="/codex/" data-section="codex">Codex</a>
+          <a class="nav-contact" data-section="contact" href="/index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main class="projects-main research-detail">
+      <a class="project-return" data-section="research" href="/research.html">← Research</a>
+      <article>
+        <header class="research-hero">
+          <div class="project-meta"><span class="project-badge">REDIS</span>
+            <span class="project-badge">SECURITY INCIDENT</span></div>
+          <h1>Redis Development Systems Breach Leads to Credential Theft and Unauthorized Access</h1>
+          
+          <p class="research-deck">Redis confirmed that credentials stolen during a breach of its development infrastructure were subsequently used to obtain unauthorized access. The incident involved malicious GitHub Actions workflows, compromised signing credentials and the theft of backup data from 26 customer databases. Redis has replaced its package signing keys and verified the integrity of its published software releases.</p>
+          <p class="research-byline">Mehmet Sacit Çınar · Published through <a href="https://memoricti.com/research/redis-development-breach-stolen-credentials" target="_blank" rel="noopener noreferrer">Memori Intel ↗</a></p>
+          <p class="research-edition">Published: 23 December 2026</p>
+        </header>
+        <div class="research-layout">
+          <aside class="article-toc">
+            <p>IN THIS REPORT</p>
+            <nav aria-label="Article contents">
+              <a href="#overview">Overview</a>
+              <a href="#section-1">Immediate Action</a>
+              <a href="#section-2">Compromise of the development environment</a>
+              <a href="#section-3">Package signing exposure</a>
+              <a href="#section-4">Confirmed impact and release integrity</a>
+              <a href="#section-5">Follow-up investigation</a>
+              <a href="#sources">Sources</a>
+            </nav>
+          </aside>
+          <div class="research-copy">
+            <figure class="report-figure"><a href="/assets/research/redis-development-breach-stolen-credentials-cover.png" target="_blank" rel="noopener noreferrer"><img src="/assets/research/redis-development-breach-stolen-credentials-cover.png" loading="lazy" alt="Redis Development Systems Breach Leads to Credential Theft and Unauthorized Access"></a></figure>
+            <section class="project-story" id="overview">
+              <h2>Overview</h2>
+              <p>On December 22, 2026, Redis confirmed that credentials stolen during an intrusion into its development infrastructure had been used to obtain unauthorized access. The company restricted the access it identified and continues to monitor attempts to use the exposed credentials. The breach also resulted in the theft of 8.4 MB of customer database backup data. Redis found no evidence that its distributed software had been altered.</p>
+            </section>
+            <section class="project-story" id="section-1">
+              <h2>Immediate Action</h2>
+              <p>Administrators who install Redis Open Source from <code>packages.redis.io</code> must replace the revoked signing key before their next installation or update, following the official APT or RPM instructions. Keep signature verification enabled. Redis Cloud customers should enable multi-factor authentication (MFA) or single sign-on (SSO) and avoid reusing passwords. Redis does not recommend rolling back or pinning software versions in response to this incident.</p>
+            </section>
+            <section class="project-story" id="section-2">
+              <h2>Compromise of the development environment</h2>
+              <p>The intrusion began on December 13 with unauthorized access to a system Redis uses to manage software test results. The attacker then used a compromised access key to retrieve stored credentials. Redis has not disclosed how the attacker initially entered the service.</p>
+              <p>On December 14, the attacker used compromised GitHub tokens to insert malicious workflows into internal and public repositories. Aikido Security and StepSecurity identified activity involving two Redis engineers' accounts. Across nine public repositories, StepSecurity recorded 27 commits in approximately 15 minutes, including an initial test and subsequent attempts to extract CI/CD secrets.</p>
+              <figure class="report-figure"><a href="/assets/research/redis-development-breach-stolen-credentials-figure-1.png" target="_blank" rel="noopener noreferrer"><img src="/assets/research/redis-development-breach-stolen-credentials-figure-1.png" loading="lazy" alt="Timeline of suspicious GitHub workflow pushes across Redis repositories"></a><figcaption>Source: Aikido Security, Figure 1. Observed workflow pushes and branch creation activity on December 14, 2026.</figcaption></figure>
+              <p>The workflows attempted to expose credentials through build logs or files committed to temporary branches. Redis confirmed that unauthorized jobs executed in internal repositories. In the public RediSearch, RedisJSON and RedisTimeSeries repositories, GitHub's approval mechanism prevented the malicious workflows from running.</p>
+            </section>
+            <section class="project-story" id="section-3">
+              <h2>Package signing exposure</h2>
+              <p>StepSecurity found that the build environment in the <code>redis/memtier_benchmark</code> repository had no branch restrictions or required reviewers. Its release workflow had previously accessed a private key used to sign Redis APT repository metadata. The attacker attempted to reach secrets associated with this environment.</p>
+              <p>Redis revoked the old signing key on December 16, established separate APT and RPM signing keys, and signed the existing repository artifacts again. The company announced a move to signature generation in AWS Key Management Service (KMS) to keep private signing keys outside GitHub Actions.</p>
+              <p>By December 15, Redis had disabled Actions across 208 repositories within its incident inventory. It also replaced three GitHub App keys used for module releases.</p>
+            </section>
+            <section class="project-story" id="section-4">
+              <h2>Confirmed impact and release integrity</h2>
+              <p>The stolen backup data came from 26 entry-level Redis databases purchased through third-party services. Redis contacted the affected database owners and reported no compromise of production database systems.</p>
+              <p>On December 17, Redis completed its software release investigation. It found no unauthorized modifications to published software, container images, client libraries or modules. The Redis Cloud Terraform provider version 2.21.0, released during the incident, was verified against source and registry records. All 13 platform binaries were rebuilt and matched the published versions byte for byte.</p>
+            </section>
+            <section class="project-story" id="section-5">
+              <h2>Follow-up investigation</h2>
+              <p>Redis is verifying that the affected credentials and sessions can no longer be used. Its December 22 update did not specify which systems had been accessed or identify the responsible actor.</p>
+              <p>Redis also blocked automated password-guessing attempts against Redis Cloud sign-in on December 21. Its investigation found no evidence that customer accounts were accessed through those attempts, and the company did not establish a connection to the original intrusion. Redis had identified no further affected customers or additional exposure of database contents when it issued the update.</p>
+            </section>
+            <section class="project-story" id="sources">
+              <h2>Sources</h2>
+              <ol class="research-sources">
+                <li><a href="https://redis.io/blog/security-incident-redis-development-systems-122026/" target="_blank" rel="noopener noreferrer">Redis: Security Incident Update</a></li>
+                <li><a href="https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline" target="_blank" rel="noopener noreferrer">StepSecurity: Redis CI Compromise</a></li>
+                <li><a href="https://www.aikido.dev/blog/redis-github-accounts-compromised" target="_blank" rel="noopener noreferrer">Aikido Security: Compromised Redis CI/CD Environment</a></li>
+                <li><a href="https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/apt/" target="_blank" rel="noopener noreferrer">Redis: APT Signing Key Replacement</a></li>
+                <li><a href="https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/rpm/" target="_blank" rel="noopener noreferrer">Redis: RPM Signing Key Replacement</a></li>
+                <li><a href="https://redis.io/docs/latest/operate/rc/security/access-control/multi-factor-authentication/" target="_blank" rel="noopener noreferrer">Redis Cloud: Multi-Factor Authentication</a></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© 2026 Mehmet Sacit Çınar</p>
+        <nav aria-label="Footer navigation" class="footer-nav">
+          <a data-section="home" href="/index.html">About</a>
+          <a aria-current="page" class="active" data-section="research" href="/research.html">Research</a>
+          <a data-section="projects" href="/projects.html">Projects</a>
+          <a data-section="writeups" href="/write-ups.html">Write-ups</a>
+          <a href="/codex/" data-section="codex">Codex</a>
+          <a class="nav-contact" data-section="contact" href="/index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </footer>
+    <script defer src="/navigation.js"></script>
+  </body>
+</html>

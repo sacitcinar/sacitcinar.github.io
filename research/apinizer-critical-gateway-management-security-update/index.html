@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Apinizer Introduces Environment-Specific Gateway Keys in Critical Security Update</title>
+    <meta name="description" content="Apinizer released a critical security update on December 25, 2026, introducing environment-specific management keys to authenticate gateway deployment and testing operations. Organizations running versions prior to 2027.01.01 should upgrade immediately and restrict external access to internal management services. No public CVE identifier, CVSS score or confirmed exploitation has been reported in the sources reviewed.">
+    <meta content="#0c0d10" name="theme-color">
+    <link href="/style.css" rel="stylesheet">
+    <link href="/about.css" rel="stylesheet">
+    <link href="/projects.css" rel="stylesheet">
+    <link href="/research.css" rel="stylesheet">
+    <link href="/theme.css" rel="stylesheet">
+    <link href="https://sacitcinar.github.io/research/apinizer-critical-gateway-management-security-update/" rel="canonical">
+    <link rel="icon" href="/assets/brand/sacit-cinar-castle.svg?v=castle-original7" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png?v=castle-original7" sizes="32x32" type="image/png">
+    <link rel="shortcut icon" href="/favicon.ico?v=castle-original7">
+    <link rel="stylesheet" href="/codex.css">
+    <link rel="stylesheet" href="/typography.css">
+    <link rel="stylesheet" href="/palette.css">
+    <link rel="stylesheet" href="/i18n.css">
+    <script src="/i18n.js" defer></script>
+  </head>
+  <body class="research-body" data-section-page="research">
+    <header class="site-header">
+      <div class="header-inner">
+        <a aria-label="Sacit Çınar — About" class="brand" data-section="home" href="/index.html"><span class="brand-mark" aria-hidden="true">
+            <img src="/assets/brand/sacit-cinar-castle.svg?v=castle-original7" width="34" height="36" alt="" aria-hidden="true">
+          </span><span class="brand-copy">
+            <span class="brand-name">sacit çınar</span>
+            <span class="brand-prompt">dominic@kali:~$<span aria-hidden="true" class="terminal-cursor"></span>
+            </span>
+          </span></a>
+        <nav aria-label="Main navigation">
+          <a data-section="home" href="/index.html">About</a>
+          <a aria-current="page" class="active" data-section="research" href="/research.html">Research</a>
+          <a data-section="projects" href="/projects.html">Projects</a>
+          <a data-section="writeups" href="/write-ups.html">Write-ups</a>
+          <a href="/codex/" data-section="codex">Codex</a>
+          <a class="nav-contact" data-section="contact" href="/index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main class="projects-main research-detail">
+      <a class="project-return" data-section="research" href="/research.html">← Research</a>
+      <article>
+        <header class="research-hero">
+          <div class="project-meta"><span class="project-badge">APINIZER</span>
+            <span class="project-badge">VULNERABILITY ANALYSIS</span></div>
+          <h1>Apinizer Introduces Environment-Specific Gateway Keys in Critical Security Update</h1>
+          
+          <p class="research-deck">Apinizer released a critical security update on December 25, 2026, introducing environment-specific management keys to authenticate gateway deployment and testing operations. Organizations running versions prior to 2027.01.01 should upgrade immediately and restrict external access to internal management services. No public CVE identifier, CVSS score or confirmed exploitation has been reported in the sources reviewed.</p>
+          <p class="research-byline">Mehmet Sacit Çınar · Published through <a href="https://memoricti.com/research/apinizer-critical-gateway-management-security-update" target="_blank" rel="noopener noreferrer">Memori Intel ↗</a></p>
+          <p class="research-edition">Published: 25 December 2026</p>
+        </header>
+        <div class="research-layout">
+          <aside class="article-toc">
+            <p>IN THIS REPORT</p>
+            <nav aria-label="Article contents">
+              <a href="#overview">Overview</a>
+              <a href="#section-1">Immediate Action</a>
+              <a href="#section-2">Changes to gateway authentication</a>
+              <a href="#section-3">Upgrade and configuration requirements</a>
+              <a href="#section-4">Disclosure and exploitation status</a>
+              <a href="#sources">Sources</a>
+            </nav>
+          </aside>
+          <div class="research-copy">
+            <figure class="report-figure"><a href="/assets/research/apinizer-critical-gateway-management-security-update-cover.png" target="_blank" rel="noopener noreferrer"><img src="/assets/research/apinizer-critical-gateway-management-security-update-cover.png" loading="lazy" alt="Apinizer Introduces Environment-Specific Gateway Keys in Critical Security Update"></a></figure>
+            <section class="project-story" id="overview">
+              <h2>Overview</h2>
+              <p>Apinizer released version 2027.01.01 on December 25, 2026, addressing a security issue involving communication between API Manager and its gateways. The company classified the release as critical and urged customers running earlier versions to upgrade without delay. The update requires an environment-specific management key for gateway deployment and testing operations.</p>
+            </section>
+            <section class="project-story" id="section-1">
+              <h2>Immediate Action</h2>
+              <p>Before upgrading to version 2027.01.01, restrict external access to the gateway paths <code>/apinizer/management</code>, <code>/apinizer/deployment</code> and <code>/apinizer/diagnostics</code>, along with the Integration service port. Apply the restrictions through a WAF, load balancer or network access rule. Apinizer recommends limiting access to Manager and gateway pods even after the upgrade.</p>
+            </section>
+            <section class="project-story" id="section-2">
+              <h2>Changes to gateway authentication</h2>
+              <p>API Manager acts as the control plane for Apinizer installations. Administrators use it to configure API proxies, manage policies and deploy changes to gateways, which handle API traffic.</p>
+              <p>The security change, tracked internally as APNZ-7501, introduces a separate management key for each environment. During the upgrade, API Manager generates a random key for any existing environment that lacks one and stores it in encrypted form. A key belonging to one environment cannot authorize operations in another.</p>
+              <p>The gateway reads its assigned key from the <code>APINIZER_MANAGEMENT_API_KEY</code> environment variable. If the key is missing or incorrect, the gateway rejects deployment and test requests from API Manager while continuing to serve API traffic.</p>
+            </section>
+            <section class="project-story" id="section-3">
+              <h2>Upgrade and configuration requirements</h2>
+              <p>The upgrade requires changes to both the Manager and gateway workers. Apinizer specifies the following sequence:</p>
+              <ol><li>Upgrade API Manager to generate the environment keys.</li>
+<li>Configure the corresponding key on each gateway and upgrade its worker image.</li>
+<li>Upgrade the Cache and Integration modules.</li></ol>
+              <p>For Kubernetes deployments, Apinizer recommends storing the key in a Kubernetes Secret and referencing it from the worker configuration. Administrators should avoid committing files containing actual keys to source control. Deployments and API proxy tests should wait until every worker pod has been updated.</p>
+            </section>
+            <section class="project-story" id="section-4">
+              <h2>Disclosure and exploitation status</h2>
+              <p>Apinizer has not published a CVE identifier, CVSS score or detailed account of the underlying security issue. Its release notes establish that gateway deployment and testing now require the environment's management key, but do not establish whether earlier versions permitted unauthenticated code execution, data disclosure or other specific attack outcomes.</p>
+              <p>As of December 26, 2026, no public report of confirmed exploitation or proof-of-concept exploit was identified for APNZ-7501.</p>
+            </section>
+            <section class="project-story" id="sources">
+              <h2>Sources</h2>
+              <ol class="research-sources">
+                <li><a href="https://docs.apinizer.com/en/release-notes/change-log" target="_blank" rel="noopener noreferrer">Apinizer | Change Log (2027.01.01 Critical Security Update)</a></li>
+                <li><a href="https://docs.apinizer.com/en/admin/server-management/gateway-management-key" target="_blank" rel="noopener noreferrer">Apinizer | Gateway Management Key</a></li>
+                <li><a href="https://docs.apinizer.com/en/upgrade/apinizer-version-upgrade" target="_blank" rel="noopener noreferrer">Apinizer | Apinizer Version Upgrade</a></li>
+                <li><a href="https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1820" target="_blank" rel="noopener noreferrer">Türkiye Cybersecurity Presidency | Critical Security Vulnerability in Apinizer Gateway (TR-26-1820)</a></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© 2026 Mehmet Sacit Çınar</p>
+        <nav aria-label="Footer navigation" class="footer-nav">
+          <a data-section="home" href="/index.html">About</a>
+          <a aria-current="page" class="active" data-section="research" href="/research.html">Research</a>
+          <a data-section="projects" href="/projects.html">Projects</a>
+          <a data-section="writeups" href="/write-ups.html">Write-ups</a>
+          <a href="/codex/" data-section="codex">Codex</a>
+          <a class="nav-contact" data-section="contact" href="/index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </footer>
+    <script defer src="/navigation.js"></script>
+  </body>
+</html>

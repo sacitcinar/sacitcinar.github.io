@@ -62,7 +62,7 @@
           <p class="research-publisher">
             Published through
             <a
-              href="https://www.linkedin.com/company/memori-intel/"
+              href="https://memoricti.com"
               rel="noopener noreferrer"
               target="_blank"
               >Memori Intel ↗</a
@@ -70,13 +70,202 @@
           </p>
         </div>
         <p aria-atomic="true" aria-live="polite" class="research-count" data-research-count="">
-          24 results
+          36 results
         </p>
       </section>
       <section aria-label="Research" class="project-list">
-<article class="project-card research-card" data-published="2026-12-09">
+<article class="project-card research-card" data-published="2026-12-27">
   <div class="project-meta">
     <span class="project-number">01</span>
+    <span class="project-badge">ANACRON / LINUX</span>
+            <span class="project-badge">MALWARE ANALYSIS</span>
+    <span class="research-date">Published · 27 Dec 2026</span>
+  </div>
+  <h2><a href="/research/anacron-supply-chain-backdoor-cve-2026-159651/">Year-Old Anacron Backdoor Put Linux Systems at Risk of Root Compromise</a></h2>
+  <div class="research-cves" aria-label="Vulnerability identifier and severity">
+            <div class="cve-badge-pair"><span>CVE-2026-159651</span><span class="severity-label severity-high" title="Original report assessment">CVSS 3.1 · 7.0 · HIGH</span></div>
+          </div>
+  <p class="project-description">Google Security discovered a backdoor embedded in the Anacron package since December 2025, affecting Debian, Ubuntu 26.10 and Kali Linux systems running compromised versions. Tracked as CVE-2026-159651, the backdoor enables root-level code execution under specific conditions, although exploitation in the wild has not been confirmed. Security updates are available, and administrators should review previously affected systems for signs of compromise.</p>
+  <div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>Anacron</li><li>Linux</li><li>Supply chain</li></ul>
+    <div class="project-links"><a href="/research/anacron-supply-chain-backdoor-cve-2026-159651/">Read report →</a></div>
+  </div>
+</article>
+<article class="project-card research-card" data-published="2026-12-26">
+  <div class="project-meta">
+    <span class="project-number">02</span>
+    <span class="project-badge">TRELLIX HX</span>
+            <span class="project-badge">VULNERABILITY ANALYSIS</span>
+    <span class="research-date">Published · 26 Dec 2026</span>
+  </div>
+  <h2><a href="/research/trellix-hx-critical-vulnerabilities-active-exploitation/">Active Exploitation of Critical Trellix HX Flaws Threatens Endpoint Security Infrastructure</a></h2>
+  <div class="research-cves" aria-label="Vulnerability identifier and severity">
+            <div class="cve-badge-pair"><span>CVE-2026-13403</span><span class="severity-label severity-critical" title="NCSC-NL assessment">CVSS 4.0 · 10.0 · NCSC-NL</span></div>
+            <div class="cve-badge-pair"><span>CVE-2026-107105</span><span class="severity-label severity-critical" title="NCSC-NL assessment">CVSS 4.0 · 9.2 · NCSC-NL</span></div>
+            <div class="cve-badge-pair"><span>CVE-2026-107101</span><span class="severity-label severity-critical" title="NCSC-NL assessment">CVSS 4.0 · 9.2 · NCSC-NL</span></div>
+          </div>
+  <p class="project-description">Trellix has released security updates for three critical vulnerabilities affecting its HX endpoint security appliances, including a CVSS 4.0 score of 10.0 for a remote command execution flaw. European cybersecurity authorities have reported exploitation of all three vulnerabilities. Organizations should verify hotfix deployment, investigate previously exposed appliances and follow Trellix's incident response guidance.</p>
+  <div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>Trellix</li><li>EDR</li><li>Active exploitation</li></ul>
+    <div class="project-links"><a href="/research/trellix-hx-critical-vulnerabilities-active-exploitation/">Read report →</a></div>
+  </div>
+</article>
+<article class="project-card research-card" data-published="2026-12-26">
+  <div class="project-meta">
+    <span class="project-number">03</span>
+    <span class="project-badge">PAPERCUT NG/MF</span>
+            <span class="project-badge">VULNERABILITY ANALYSIS</span>
+    <span class="research-date">Published · 26 Dec 2026</span>
+  </div>
+  <h2><a href="/research/papercut-ng-mf-ai-assisted-zero-day-attacks/">PaperCut Faces AI-Assisted Zero-Day Attacks Ahead of Scheduled Security Update</a></h2>
+  
+  <p class="project-description">PaperCut has confirmed active exploitation of multiple unpatched vulnerabilities in internet-facing NG/MF servers through AI-assisted attacks. Anthropic's security researchers helped identify and reproduce potential exploit chains using Claude. Security updates are scheduled for December 28, 2026, at 23:00 UTC, and administrators are advised to block public access until the fixes are installed.</p>
+  <div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>PaperCut</li><li>Zero-day</li><li>AI-assisted attacks</li></ul>
+    <div class="project-links"><a href="/research/papercut-ng-mf-ai-assisted-zero-day-attacks/">Read report →</a></div>
+  </div>
+</article>
+<article class="project-card research-card" data-published="2026-12-26">
+  <div class="project-meta">
+    <span class="project-number">04</span>
+    <span class="project-badge">MICROSOFT / SMB</span>
+            <span class="project-badge">VULNERABILITY ANALYSIS</span>
+    <span class="research-date">Published · 26 Dec 2026</span>
+  </div>
+  <h2><a href="/research/windows-smb-signing-flaw-cve-2026-126983/">Unpatched Windows SMB Signing Flaw Exposes Shared Files to Network Attackers</a></h2>
+  <div class="research-cves" aria-label="Vulnerability identifier and severity">
+            <div class="cve-badge-pair"><span>CVE-2026-126983</span><span class="severity-label severity-high" title="Microsoft assessment">CVSS 3.1 · 7.4 · Microsoft</span></div>
+            <div class="cve-badge-pair"><span>CVE-2026-126983</span><span class="severity-label severity-high" title="Samba assessment">CVSS 3.1 · 8.1 · Samba</span></div>
+          </div>
+  <p class="project-description">Microsoft disclosed CVE-2026-126983, a high-severity vulnerability in SMB 3.1.1 that could allow attackers to forge signed messages and access files within an intercepted session. The flaw affects multiple Windows 11 and Windows Server releases, with a CVSS 3.1 score of 7.4. While Samba has released security patches, Microsoft recommends temporary mitigations until its security update becomes available.</p>
+  <div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>SMB</li><li>Windows</li><li>AES-GMAC</li></ul>
+    <div class="project-links"><a href="/research/windows-smb-signing-flaw-cve-2026-126983/">Read report →</a></div>
+  </div>
+</article>
+<article class="project-card research-card" data-published="2026-12-25">
+  <div class="project-meta">
+    <span class="project-number">05</span>
+    <span class="project-badge">APINIZER</span>
+            <span class="project-badge">VULNERABILITY ANALYSIS</span>
+    <span class="research-date">Published · 25 Dec 2026</span>
+  </div>
+  <h2><a href="/research/apinizer-critical-gateway-management-security-update/">Apinizer Introduces Environment-Specific Gateway Keys in Critical Security Update</a></h2>
+  
+  <p class="project-description">Apinizer released a critical security update on December 25, 2026, introducing environment-specific management keys to authenticate gateway deployment and testing operations. Organizations running versions prior to 2027.01.01 should upgrade immediately and restrict external access to internal management services. No public CVE identifier, CVSS score or confirmed exploitation has been reported in the sources reviewed.</p>
+  <div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>API gateway</li><li>Authentication</li><li>Patch management</li></ul>
+    <div class="project-links"><a href="/research/apinizer-critical-gateway-management-security-update/">Read report →</a></div>
+  </div>
+</article>
+<article class="project-card research-card" data-published="2026-12-24">
+  <div class="project-meta">
+    <span class="project-number">06</span>
+    <span class="project-badge">MONGODB OPS MANAGER</span>
+            <span class="project-badge">VULNERABILITY ANALYSIS</span>
+    <span class="research-date">Published · 24 Dec 2026</span>
+  </div>
+  <h2><a href="/research/mongodb-ops-manager-account-takeover-cve-2026-155101/">MongoDB Ops Manager Password Reset Flaw Threatens Administrative Accounts</a></h2>
+  <div class="research-cves" aria-label="Vulnerability identifier and severity">
+            <div class="cve-badge-pair"><span>CVE-2026-155101</span><span class="severity-label severity-critical" title="MongoDB assessment">CVSS 4.0 · 9.3 · MongoDB</span></div>
+            <div class="cve-badge-pair"><span>CVE-2026-155101</span><span class="severity-label severity-critical" title="MongoDB assessment">CVSS 3.1 · 9.8 · MongoDB</span></div>
+          </div>
+  <p class="project-description">MongoDB has patched CVE-2026-155101, a critical password reset vulnerability that allows unauthenticated attackers to change local account passwords on Ops Manager installations with self-registration enabled. The flaw carries CVSS scores of 9.3 under version 4.0 and 9.8 under version 3.1. MongoDB confirmed that versions 8.0.29 and 9.0.3 contain the fix, following a correction to its original vulnerability disclosure.</p>
+  <div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>MongoDB</li><li>Account takeover</li><li>Password reset</li></ul>
+    <div class="project-links"><a href="/research/mongodb-ops-manager-account-takeover-cve-2026-155101/">Read report →</a></div>
+  </div>
+</article>
+<article class="project-card research-card" data-published="2026-12-23">
+  <div class="project-meta">
+    <span class="project-number">07</span>
+    <span class="project-badge">GRAFANA</span>
+            <span class="project-badge">VULNERABILITY ANALYSIS</span>
+    <span class="research-date">Published · 23 Dec 2026</span>
+  </div>
+  <h2><a href="/research/grafana-sql-expressions-rce-cve-2026-142621/">Grafana SQL Expressions Race Condition Could Enable Remote Code Execution</a></h2>
+  <div class="research-cves" aria-label="Vulnerability identifier and severity">
+            <div class="cve-badge-pair"><span>CVE-2026-142621</span><span class="severity-label severity-critical" title="Grafana assessment">CVSS 4.0 · 9.2 · Grafana</span></div>
+          </div>
+  <p class="project-description">Grafana Labs patched CVE-2026-142621, a critical race condition in SQL Expressions with a CVSS 4.0 score of 9.2. The vulnerability could allow users with Viewer permissions, including anonymous visitors on certain deployments, to execute code within the Grafana process. Security updates are available across six release branches, with no known exploitation reported at disclosure.</p>
+  <div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>Grafana</li><li>SQL Expressions</li><li>Remote code execution</li></ul>
+    <div class="project-links"><a href="/research/grafana-sql-expressions-rce-cve-2026-142621/">Read report →</a></div>
+  </div>
+</article>
+<article class="project-card research-card" data-published="2026-12-23">
+  <div class="project-meta">
+    <span class="project-number">08</span>
+    <span class="project-badge">WINDOWS / AI</span>
+            <span class="project-badge">THREAT INTELLIGENCE</span>
+    <span class="research-date">Published · 23 Dec 2026</span>
+  </div>
+  <h2><a href="/research/ai-assisted-game-download-malware-campaign/">AI-Assisted Campaign Spreads Windows Malware Through Five Download Sites</a></h2>
+  <div class="research-cves" aria-label="Vulnerability identifier and severity">
+            <div class="cve-badge-pair"><span>CVE-2026-125812</span><span class="severity-label severity-critical" title="Original report assessment">CVSS 3.1 · 9.8 · CRITICAL</span></div>
+            <div class="cve-badge-pair"><span>CVE-2022-0434</span><span class="severity-label severity-critical" title="Original report assessment">CVSS 3.1 · 9.8 · CRITICAL</span></div>
+          </div>
+  <p class="project-description">Censys uncovered an AI-assisted campaign that compromised five game and software download platforms to distribute Windows malware. The operator used the open-source PentestCode framework to modify legitimate downloads and establish persistent access. The broader operation targeted 36 domains, although the number of infected devices remains unknown.</p>
+  <div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>AI</li><li>Malware</li><li>Supply chain</li></ul>
+    <div class="project-links"><a href="/research/ai-assisted-game-download-malware-campaign/">Read report →</a></div>
+  </div>
+</article>
+<article class="project-card research-card" data-published="2026-12-23">
+  <div class="project-meta">
+    <span class="project-number">09</span>
+    <span class="project-badge">REDIS</span>
+            <span class="project-badge">SECURITY INCIDENT</span>
+    <span class="research-date">Published · 23 Dec 2026</span>
+  </div>
+  <h2><a href="/research/redis-development-breach-stolen-credentials/">Redis Development Systems Breach Leads to Credential Theft and Unauthorized Access</a></h2>
+  
+  <p class="project-description">Redis confirmed that credentials stolen during a breach of its development infrastructure were subsequently used to obtain unauthorized access. The incident involved malicious GitHub Actions workflows, compromised signing credentials and the theft of backup data from 26 customer databases. Redis has replaced its package signing keys and verified the integrity of its published software releases.</p>
+  <div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>Redis</li><li>CI/CD</li><li>Credential theft</li></ul>
+    <div class="project-links"><a href="/research/redis-development-breach-stolen-credentials/">Read report →</a></div>
+  </div>
+</article>
+<article class="project-card research-card" data-published="2026-12-23">
+  <div class="project-meta">
+    <span class="project-number">10</span>
+    <span class="project-badge">DARKSWORD / CORUNA</span>
+            <span class="project-badge">THREAT INTELLIGENCE</span>
+    <span class="research-date">Published · 23 Dec 2026</span>
+  </div>
+  <h2><a href="/research/darksword-coruna-ios-exploit-news-sites/">DarkSword and Coruna Exploit Kits Target iPhone Users Through Compromised News Sites</a></h2>
+  
+  <p class="project-description">Compromised news websites across six countries have been distributing the DarkSword and Coruna exploit kits to vulnerable iPhones. The campaign uses previously patched vulnerabilities to enable device compromise and the theft of sensitive personal data, credentials and cryptocurrency wallet information. Related attacks involving third-party web services show how exploitation frameworks previously associated with targeted surveillance are increasingly being used in financially motivated cybercrime.</p>
+  <div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>iOS</li><li>Exploit kits</li><li>Mobile security</li></ul>
+    <div class="project-links"><a href="/research/darksword-coruna-ios-exploit-news-sites/">Read report →</a></div>
+  </div>
+</article>
+<article class="project-card research-card" data-published="2026-12-23">
+  <div class="project-meta">
+    <span class="project-number">11</span>
+    <span class="project-badge">APPLE / IOS</span>
+            <span class="project-badge">VULNERABILITY ANALYSIS</span>
+    <span class="research-date">Published · 23 Dec 2026</span>
+  </div>
+  <h2><a href="/research/apple-fixes-exploited-mobilebackup-zero-day-in-ios-and-ipados-27-3-1/">Apple Fixes Exploited MobileBackup Zero-Day in iOS and iPadOS 27.3.1</a></h2>
+  <div class="research-cves" aria-label="Vulnerability identifier and severity">
+            <div class="cve-badge-pair"><span>CVE-2026-145459</span><span class="severity-label severity-high" title="CISA-ADP assessment">CVSS 3.1 · 7.0 · CISA-ADP</span></div>
+            <div class="cve-badge-pair"><span>CVE-2026-114015</span><span class="severity-label severity-high" title="Rapid7 assessment">CVSS 3.1 · 8.1 · Rapid7</span></div>
+            <div class="cve-badge-pair"><span>CVE-2026-145443</span><span class="severity-label severity-medium" title="Tenable assessment">CVSS 3.1 · 6.5 · Tenable</span></div>
+          </div>
+  <p class="project-description">Apple released iOS 27.3.1 and iPadOS 27.3.1 to address three security vulnerabilities, including the MobileBackup zero-day CVE-2026-145459. The flaw can lead to arbitrary code execution when a malicious SQLite database is processed during backup. CISA added the vulnerability to its Known Exploited Vulnerabilities catalog on December 22. The updates also address a certificate validation flaw in BoringSSL and an information disclosure vulnerability in WebKit.</p>
+  <div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>MobileBackup</li><li>iOS</li><li>Zero-day</li></ul>
+    <div class="project-links"><a href="/research/apple-fixes-exploited-mobilebackup-zero-day-in-ios-and-ipados-27-3-1/">Read report →</a></div>
+  </div>
+</article>
+<article class="project-card research-card" data-published="2026-12-22">
+  <div class="project-meta">
+    <span class="project-number">12</span>
+    <span class="project-badge">GOOGLE MESSAGES / RCS</span>
+            <span class="project-badge">VULNERABILITY ANALYSIS</span>
+    <span class="research-date">Published · 22 Dec 2026</span>
+  </div>
+  <h2><a href="/research/google-messages-rcs-zero-click-rce/">Google Messages RCS Vulnerabilities Enable Zero-Click Code Execution</a></h2>
+  
+  <p class="project-description">Security researcher Gabriele Digregorio demonstrated a chain of vulnerabilities in Google Messages that enabled remote code execution through RCS without user interaction. Google has since implemented changes to prevent the demonstrated attack.</p>
+  <div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>RCS</li><li>Android</li><li>Zero-click</li></ul>
+    <div class="project-links"><a href="/research/google-messages-rcs-zero-click-rce/">Read report →</a></div>
+  </div>
+</article>
+<article class="project-card research-card" data-published="2026-12-09">
+  <div class="project-meta">
+    <span class="project-number">13</span>
     <span class="project-badge">MICROSOFT IIS / ASP.NET</span>
     <span class="project-badge">VULNERABILITY ANALYSIS</span>
     <span class="research-date">Published · 09 Dec 2026</span>
@@ -100,11 +289,11 @@
     </div>
   </div>
 </article>
-<article class="project-card research-card" data-published="2026-11-19"><div class="project-meta"><span class="project-number">02</span><span class="project-badge">NGINX / HTTP/2</span><span class="project-badge">VULNERABILITY ANALYSIS</span><span class="research-date">Published · 19 Nov 2026</span></div><h2><a href="/research/nginx-http2-cve-2026-123007/">NGINX: Decade-Old HTTP/2 RCE Flaw Patched</a></h2><div class="research-cves" aria-label="Vulnerability identifier and severity"><div class="cve-badge-pair"><span>CVE-2026-123007</span><span class="severity-label severity-high" title="F5 assessment">CVSS 3.1 · 8.1 · F5</span></div><div class="cve-badge-pair"><span>CVE-2026-123007</span><span class="severity-label severity-critical" title="F5 assessment">CVSS 4.0 · 9.2 · F5</span></div></div><p class="project-description">NGINX 1.30.7 and 1.31.9 fix CVE-2026-123007, an HTTP/2 flaw dating back to version 1.9.5. The report covers origin exposure, affected builds, public test results and upgrade priorities.</p><div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>NGINX</li><li>HTTP/2</li><li>remote code execution</li></ul><div class="project-links"><a href="/research/nginx-http2-cve-2026-123007/">Read report →</a></div></div></article>
-<article class="project-card research-card" data-published="2026-11-19"><div class="project-meta"><span class="project-number">03</span><span class="project-badge">JAVA / HOTSPOT</span><span class="project-badge">VULNERABILITY ANALYSIS</span><span class="research-date">Published · 19 Nov 2026</span></div><h2><a href="/research/java4shell-cve-2026-114938/">Java4Shell: HotSpot Base64 Flaw Patched in Java</a></h2><div class="research-cves" aria-label="Vulnerability identifier and severity"><div class="cve-badge-pair"><span>CVE-2026-114938</span><span class="severity-label severity-high" title="Oracle assessment">CVSS 3.1 · 8.1 · Oracle</span></div><div class="cve-badge-pair"><span>CVE-2026-114938</span><span class="severity-label severity-critical" title="Calif assessment">CVSS 4.0 · 9.2 · Calif</span></div></div><p class="project-description">Oracle and OpenJDK patched CVE-2026-114938 in HotSpot’s accelerated Base64 decoder. The report covers affected x86-64 runtimes, application-dependent RCE, observed probing and runtime verification.</p><div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>Java4Shell</li><li>HotSpot</li><li>memory safety</li></ul><div class="project-links"><a href="/research/java4shell-cve-2026-114938/">Read report →</a></div></div></article>
+<article class="project-card research-card" data-published="2026-11-19"><div class="project-meta"><span class="project-number">14</span><span class="project-badge">NGINX / HTTP/2</span><span class="project-badge">VULNERABILITY ANALYSIS</span><span class="research-date">Published · 19 Nov 2026</span></div><h2><a href="/research/nginx-http2-cve-2026-123007/">NGINX: Decade-Old HTTP/2 RCE Flaw Patched</a></h2><div class="research-cves" aria-label="Vulnerability identifier and severity"><div class="cve-badge-pair"><span>CVE-2026-123007</span><span class="severity-label severity-high" title="F5 assessment">CVSS 3.1 · 8.1 · F5</span></div><div class="cve-badge-pair"><span>CVE-2026-123007</span><span class="severity-label severity-critical" title="F5 assessment">CVSS 4.0 · 9.2 · F5</span></div></div><p class="project-description">NGINX 1.30.7 and 1.31.9 fix CVE-2026-123007, an HTTP/2 flaw dating back to version 1.9.5. The report covers origin exposure, affected builds, public test results and upgrade priorities.</p><div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>NGINX</li><li>HTTP/2</li><li>remote code execution</li></ul><div class="project-links"><a href="/research/nginx-http2-cve-2026-123007/">Read report →</a></div></div></article>
+<article class="project-card research-card" data-published="2026-11-19"><div class="project-meta"><span class="project-number">15</span><span class="project-badge">JAVA / HOTSPOT</span><span class="project-badge">VULNERABILITY ANALYSIS</span><span class="research-date">Published · 19 Nov 2026</span></div><h2><a href="/research/java4shell-cve-2026-114938/">Java4Shell: HotSpot Base64 Flaw Patched in Java</a></h2><div class="research-cves" aria-label="Vulnerability identifier and severity"><div class="cve-badge-pair"><span>CVE-2026-114938</span><span class="severity-label severity-high" title="Oracle assessment">CVSS 3.1 · 8.1 · Oracle</span></div><div class="cve-badge-pair"><span>CVE-2026-114938</span><span class="severity-label severity-critical" title="Calif assessment">CVSS 4.0 · 9.2 · Calif</span></div></div><p class="project-description">Oracle and OpenJDK patched CVE-2026-114938 in HotSpot’s accelerated Base64 decoder. The report covers affected x86-64 runtimes, application-dependent RCE, observed probing and runtime verification.</p><div class="project-bottom"><ul class="project-tags" aria-label="Topics"><li>Java4Shell</li><li>HotSpot</li><li>memory safety</li></ul><div class="project-links"><a href="/research/java4shell-cve-2026-114938/">Read report →</a></div></div></article>
 <article class="project-card research-card" data-published="2026-11-14">
   <div class="project-meta">
-    <span class="project-number">04</span>
+    <span class="project-number">16</span>
     <span class="project-badge">APACHE HTTP SERVER</span>
     <span class="project-badge">VULNERABILITY ANALYSIS</span>
     <span class="research-date">Published · 14 Nov 2026</span>
@@ -136,7 +325,7 @@
 </article>
 <article class="project-card research-card" data-published="2026-11-13">
   <div class="project-meta">
-    <span class="project-number">05</span>
+    <span class="project-number">17</span>
     <span class="project-badge">CITRIX NETSCALER</span>
     <span class="project-badge">VULNERABILITY ANALYSIS</span>
     <span class="research-date">Published · 13 Nov 2026</span>
@@ -168,7 +357,7 @@
 </article>
         <article class="project-card research-card" data-published="2026-10-22">
           <div class="project-meta">
-            <span class="project-number">06</span><span class="project-badge">NODE.JS / BROTLI</span
+            <span class="project-number">18</span><span class="project-badge">NODE.JS / BROTLI</span
             ><span class="project-badge">VULNERABILITY ANALYSIS</span
             ><span class="research-date">Published · 22 Oct 2026</span>
           </div>
@@ -206,7 +395,7 @@
         </article>
         <article class="project-card research-card" data-published="2026-10-22">
           <div class="project-meta">
-            <span class="project-number">07</span><span class="project-badge">GITLAB CE / EE</span
+            <span class="project-number">19</span><span class="project-badge">GITLAB CE / EE</span
             ><span class="project-badge">VULNERABILITY ANALYSIS</span
             ><span class="research-date">Published · 22 Oct 2026</span>
           </div>
@@ -243,7 +432,7 @@
         </article>
         <article class="project-card research-card" data-published="2026-10-21">
           <div class="project-meta">
-            <span class="project-number">08</span><span class="project-badge">PHP RUNTIME</span
+            <span class="project-number">20</span><span class="project-badge">PHP RUNTIME</span
             ><span class="project-badge">VULNERABILITY ANALYSIS</span
             ><span class="research-date">Published · 21 Oct 2026</span>
           </div>
@@ -288,7 +477,7 @@
         </article>
         <article class="project-card research-card" data-published="2026-10-05">
           <div class="project-meta">
-            <span class="project-number">09</span><span class="project-badge">CITRIX NETSCALER</span
+            <span class="project-number">21</span><span class="project-badge">CITRIX NETSCALER</span
             ><span class="project-badge">VULNERABILITY ANALYSIS</span
             ><span class="research-date">Published · 05 Oct 2026</span>
           </div>
@@ -322,7 +511,7 @@
         </article>
         <article class="project-card research-card" data-published="2026-09-28">
           <div class="project-meta">
-            <span class="project-number">10</span><span class="project-badge">CITRIX NETSCALER</span
+            <span class="project-number">22</span><span class="project-badge">CITRIX NETSCALER</span
             ><span class="project-badge">VULNERABILITY ANALYSIS</span
             ><span class="research-date">Published · 28 Sep 2026</span>
           </div>
@@ -362,7 +551,7 @@
         </article>
         <article class="project-card research-card" data-published="2026-09-25">
           <div class="project-meta">
-            <span class="project-number">11</span><span class="project-badge">CHECK POINT</span
+            <span class="project-number">23</span><span class="project-badge">CHECK POINT</span
             ><span class="project-badge">VULNERABILITY ANALYSIS</span
             ><span class="research-date">Published · 25 Sep 2026</span>
           </div>
@@ -402,7 +591,7 @@
         </article>
         <article class="project-card research-card" data-published="2026-09-20">
           <div class="project-meta">
-            <span class="project-number">12</span><span class="project-badge">CISCO ISE</span
+            <span class="project-number">24</span><span class="project-badge">CISCO ISE</span
             ><span class="project-badge">VULNERABILITY ANALYSIS</span
             ><span class="research-date">Published · 20 Sep 2026</span>
           </div>
@@ -436,7 +625,7 @@
         </article>
         <article class="project-card research-card" data-published="2026-06-29">
           <div class="project-meta">
-            <span class="project-number">13</span><span class="project-badge">MACOS</span
+            <span class="project-number">25</span><span class="project-badge">MACOS</span
             ><span class="project-badge">THREAT INTELLIGENCE</span
             ><span class="research-date">Published · 29 Jun 2026</span>
           </div>
@@ -458,7 +647,7 @@
         </article>
         <article class="project-card research-card" data-published="2026-04-20">
           <div class="project-meta">
-            <span class="project-number">14</span><span class="project-badge">VERCEL</span
+            <span class="project-number">26</span><span class="project-badge">VERCEL</span
             ><span class="project-badge">SECURITY INCIDENT</span
             ><span class="research-date">Published · 20 Apr 2026</span>
           </div>
@@ -484,7 +673,7 @@
         </article>
         <article class="project-card research-card" data-published="2026-04-17">
           <div class="project-meta">
-            <span class="project-number">15</span
+            <span class="project-number">27</span
             ><span class="project-badge">MICROSOFT DEFENDER</span
             ><span class="project-badge">PRIVILEGE ESCALATION</span
             ><span class="research-date">Published · 17 Apr 2026</span>
@@ -521,7 +710,7 @@
         </article>
         <article class="project-card research-card" data-published="2026-04-10" hidden="">
           <div class="project-meta">
-            <span class="project-number">16</span><span class="project-badge">APACHE ACTIVEMQ</span
+            <span class="project-number">28</span><span class="project-badge">APACHE ACTIVEMQ</span
             ><span class="project-badge">VULNERABILITY ANALYSIS</span
             ><span class="research-date">Published · 10 Apr 2026</span>
           </div>
@@ -555,7 +744,7 @@
         </article>
         <article class="project-card research-card" data-published="2026-04-03" hidden="">
           <div class="project-meta">
-            <span class="project-number">17</span><span class="project-badge">QILIN</span
+            <span class="project-number">29</span><span class="project-badge">QILIN</span
             ><span class="project-badge">THREAT INTELLIGENCE</span
             ><span class="research-date">Published · 03 Apr 2026</span>
           </div>
@@ -581,7 +770,7 @@
         </article>
         <article hidden="" class="project-card research-card" data-published="2026-03-31">
           <div class="project-meta">
-            <span class="project-number">18</span><span class="project-badge">AXIOS</span
+            <span class="project-number">30</span><span class="project-badge">AXIOS</span
             ><span class="project-badge">SUPPLY CHAIN</span
             ><span class="research-date">Published · 31 Mar 2026</span>
           </div>
@@ -603,7 +792,7 @@
         </article>
         <article hidden="" class="project-card research-card" data-published="2026-03-25">
           <div class="project-meta">
-            <span class="project-number">19</span><span class="project-badge">TEAMPCP</span
+            <span class="project-number">31</span><span class="project-badge">TEAMPCP</span
             ><span class="project-badge">SUPPLY CHAIN</span
             ><span class="research-date">Published · 25 Mar 2026</span>
           </div>
@@ -629,7 +818,7 @@
         </article>
         <article hidden="" class="project-card research-card" data-published="2026-03-21">
           <div class="project-meta">
-            <span class="project-number">20</span><span class="project-badge">UBIQUITI</span
+            <span class="project-number">32</span><span class="project-badge">UBIQUITI</span
             ><span class="project-badge">VULNERABILITY ANALYSIS</span
             ><span class="research-date">Published · 21 Mar 2026</span>
           </div>
@@ -669,7 +858,7 @@
         </article>
         <article hidden="" class="project-card research-card" data-published="2026-03-19">
           <div class="project-meta">
-            <span class="project-number">21</span><span class="project-badge">DARKSWORD</span
+            <span class="project-number">33</span><span class="project-badge">DARKSWORD</span
             ><span class="project-badge">THREAT INTELLIGENCE</span
             ><span class="research-date">Published · 19 Mar 2026</span>
           </div>
@@ -715,7 +904,7 @@
         </article>
         <article hidden="" class="project-card research-card" data-published="2026-03-10">
           <div class="project-meta">
-            <span class="project-number">22</span><span class="project-badge">ANTHROPIC</span
+            <span class="project-number">34</span><span class="project-badge">ANTHROPIC</span
             ><span class="project-badge">FIREFOX</span
             ><span class="research-date">Published · 10 Mar 2026</span>
           </div>
@@ -749,7 +938,7 @@
         </article>
         <article hidden="" class="project-card research-card" data-published="2026-03-08">
           <div class="project-meta">
-            <span class="project-number">23</span><span class="project-badge">MICROSOFT</span
+            <span class="project-number">35</span><span class="project-badge">MICROSOFT</span
             ><span class="project-badge">THREAT INTELLIGENCE</span
             ><span class="research-date">Published · 08 Mar 2026</span>
           </div>
@@ -770,7 +959,7 @@
         </article>
         <article hidden="" class="project-card research-card" data-published="2026-03-04">
           <div class="project-meta">
-            <span class="project-number">24</span><span class="project-badge">CISCO</span
+            <span class="project-number">36</span><span class="project-badge">CISCO</span
             ><span class="project-badge">VULNERABILITY ANALYSIS</span
             ><span class="research-date">Advisory · 04 Mar 2026</span>
           </div>
@@ -813,7 +1002,7 @@
         </article>
       </section>
       <nav class="research-pagination" aria-label="Research pages" data-research-pagination>
-        <p data-research-range role="status" aria-live="polite">1–10 of 24</p>
+        <p data-research-range role="status" aria-live="polite">1–10 of 36</p>
         <div class="research-page-buttons">
           <button
             type="button"
@@ -831,6 +1020,7 @@
             1</button
           ><button type="button" data-research-page="2" aria-label="Research page 2">2</button
           ><button type="button" data-research-page="3" aria-label="Research page 3">3</button
+          ><button type="button" data-research-page="4" aria-label="Research page 4">4</button>
           ><button type="button" data-research-step="1" aria-label="Next research page">→</button>
         </div>
       </nav>
